@@ -1,0 +1,22 @@
+r this array, referencing the elements
+     * at begin, inclusive, up to end, exclusive.
+     * @param begin The index of the beginning of the array.
+     * @param end The index of the end of the array.
+     */
+    subarray(begin?: number, end?: number): BigUint64Array<TArrayBuffer>;
+
+    /** Converts the array to a string by using the current locale. */
+    toLocaleString(locales?: string | string[], options?: Intl.NumberFormatOptions): string;
+
+    /** Returns a string representation of the array. */
+    toString(): string;
+
+    /** Returns the primitive value of the specified object. */
+    valueOf(): BigUint64Array<TArrayBuffer>;
+
+    /** Yields each value in the array. */
+    values(): ArrayIterator<bigint>;
+
+    [Symbol.iterator](): ArrayIterator<bigint>;
+
+    readonly [Symb

@@ -1,0 +1,450 @@
+/* admin.css */
+
+/* Geral e Estrutura do Layout */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eef2f6; /* Fundo suave */
+    color: #333;
+}
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+/* Sidebar (Menu Lateral) */
+.admin-sidebar {
+    width: 260px;
+    background: linear-gradient(to bottom, #2c3e50, #34495e); /* Gradiente escuro */
+    color: #ecf0f1;
+    padding: 20px 0;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.2); /* Sombra mais marcante */
+    display: flex;
+    flex-direction: column;
+    position: sticky; /* Fica fixo ao rolar */
+    top: 0;
+    height: 100vh;
+    overflow-y: auto; /* Para scrollar se o conteúdo for grande */
+}
+
+.sidebar-header {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #4a627a; /* Linha divisória */
+    margin-bottom: 25px;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li a {
+    display: flex; /* Para alinhar ícone e texto */
+    align-items: center;
+    padding: 15px 25px;
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-left 0.3s ease;
+    font-size: 1.05rem;
+    font-weight: 500;
+    border-left: 4px solid transparent; /* Para o efeito de borda na ativação */
+}
+
+.sidebar-nav li a:hover,
+.sidebar-nav li a.active {
+    background-color: #3f5d7a; /* Cor de fundo no hover/ativo */
+    color: #ffffff;
+    border-left: 4px solid #3498db; /* Borda azul vibrante */
+}
+
+.sidebar-nav li a i {
+    margin-right: 12px;
+    font-size: 1.2rem;
+    width: 20px; /* Garante que os ícones tenham a mesma largura */
+    text-align: center;
+}
+
+/* Conteúdo Principal do Painel */
+.admin-main {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.admin-section {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px; /* Cantos mais arredondados */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* Sombra mais suave e elegante */
+    margin-bottom: 30px;
+}
+
+/* Cabeçalhos das Seções */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e0e6ed; /* Linha mais discreta */
+    padding-bottom: 15px;
+}
+
+.PR {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin: 0;
+    font-weight: 700;
+}
+
+.gear {
+    color: #95a5a6;
+    margin-left: 10px;
+    font-size: 1.5rem;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: grid; /* Usando Grid para melhor responsividade */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Colunas adaptativas */
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.card {
+    background: linear-gradient(to right, #3498db, #2980b9); /* Gradiente azul */
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:nth-child(2) { /* Cor diferente para o segundo card */
+    background: linear-gradient(to right, #2ecc71, #27ae60);
+}
+
+.card:nth-child(3) { /* Cor diferente para o terceiro card */
+    background: linear-gradient(to right, #f1c40f, #f39c12);
+}
+
+.card:hover {
+    transform: translateY(-8px); /* Efeito de elevação */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    color: #ffffff;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.card p {
+    font-size: 3rem; /* Texto maior */
+    font-weight: bold;
+    color: #ffffff;
+    margin: 15px 0 0;
+    line-height: 1;
+}
+
+/* Gerenciamento de Posts - Barra de Pesquisa */
+.post-management .post-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.post-search input {
+    flex: 1;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    font-size: 1.05rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.post-search input:focus {
+    border-color: #80bdff;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.post-search button {
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: background-color 0.3s ease;
+}
+
+.post-search button:hover {
+    background-color: #2980b9;
+}
+
+/* Estilos para posts individuais (da sua folha de estilo principal, se existirem) */
+/* Adaptei alguns estilos de post para se integrarem melhor com o admin.css */
+.post {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Sombra mais leve */
+    transition: transform 0.2s ease;
+}
+
+.post:hover {
+    transform: translateY(-3px);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Para empurrar as opções para a direita */
+    margin-bottom: 15px;
+    position: relative; /* Para posicionar as opções */
+}
+
+.post-header .post-form-header { /* Usei essa classe para agrupar avatar/nome/data */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ced4da;
+    color: #495057;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    border: 2px solid #3498db; /* Borda azul para o avatar */
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.post-header h6 {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+    font-weight: normal;
+}
+
+.tag-box {
+    display: inline-block;
+    padding: 0.3em 0.8em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-radius: 0.5rem;
+    color: #fff;
+    text-transform: capitalize;
+    background: linear-gradient(45deg, #03b3a7, #162e44); /* Seu gradiente original */
+    background-size: 200% 200%;
+    animation: color-shift 5s ease infinite alternate;
+    margin-left: 15px; /* Espaçamento da data */
+}
+
+@keyframes color-shift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.post-options {
+    position: relative; /* Ajustado para ser relativo ao post-header */
+    margin-left: auto; /* Empurra para a direita */
+}
+
+.post-options .options-btn {
+    background: none;
+    border: none;
+    color: #95a5a6;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.post-options .options-btn:hover {
+    color: #3498db;
+    background-color: #f0f2f5;
+}
+
+.post-options .options-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+    min-width: 120px;
+    padding: 8px 0;
+}
+
+.post-options .options-btn:focus + .options-menu,
+.post-options .options-menu:hover {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-options .options-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    text-align: left;
+    background: none;
+    border: none;
+    color: #333;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.post-options .options-menu button:hover {
+    background-color: #e9ecef;
+    color: #007bff;
+}
+
+.post p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.post-image-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.post-image {
+    max-width: 100%;
+    max-height: 400px; /* Altura máxima para imagens */
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e0e6ed;
+}
+
+
+/* Outras seções como usuários e tags podem ser estilizadas similarmente */
+/* Por enquanto, elas não têm conteúdo, então o estilo é mínimo */
+
+/* Responsividade Básica */
+@media (max-width: 992px) {
+    .admin-sidebar {
+        width: 80px; /* Sidebar mais compacta */
+    }
+
+    .sidebar-header h3 {
+        display: none; /* Esconde o título no modo compacto */
+    }
+
+    .sidebar-nav li a {
+        padding: 15px 0;
+        justify-content: center; /* Centraliza ícones */
+        border-left: none; /* Remove a borda lateral */
+    }
+
+    .sidebar-nav li a i {
+        margin-right: 0;
+        font-size: 1.5rem; /* Ícones maiores */
+    }
+
+    .sidebar-nav li a span {
+        display: none; /* Esconde o texto no modo compacto */
+    }
+
+    .sidebar-nav li a:hover,
+    .sidebar-nav li a.active {
+        background-color: #3f5d7a;
+        border-left: none; /* Remove borda lateral */
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-container {
+        flex-direction: column; /* Empilha sidebar e conteúdo */
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow-y: visible;
+    }
+
+    .sidebar-nav ul {
+        display: flex; /* Menu lateral horizontal */
+        justify-content: space-around;
+        padding: 0 10px;
+    }
+
+    .sidebar-header {
+        border-bottom: none;
+        padding-bottom: 10px;
+        margin-bottom: 0;
+    }
+
+    .sidebar-nav li a {
+        padding: 10px 15px;
+        border-left: none;
+    }
+
+    .sidebar-nav li a span {
+        display: block; /* Mostra o texto novamente */
+        font-size: 0.8rem;
+        margin-top: 5px;
+    }
+
+    .sidebar-header h3 {
+        display: block;
+    }
+}
+.nav-custom .navbar-brand {
+    display: flex;
+    align-items: center;
+    font-weight: bold; /* Adiciona o peso da fonte */
+    font-size: 1.1rem; /* Adiciona o tamanho da fonte */
+    transition: color 0.3s ease; /* Mantém a transição de cor */
+    color: #03b3a7;
+}

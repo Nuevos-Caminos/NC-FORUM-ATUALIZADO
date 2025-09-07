@@ -1,0 +1,98 @@
+/* Estilos para a Navbar da imagem */
+.nav-custom {
+    background: linear-gradient(to right, #162e44, #1d4d5e);
+    border-bottom: none;
+    padding: 10px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nav-custom .navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.nav-custom .navbar-brand .logo {
+    width: 60px;
+    height: auto;
+    margin-right: 15px;
+}
+
+.nav-custom .nav-link {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 0 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.nav-custom .nav-link:hover,
+.nav-custom .nav-link.active {
+    color: #00e0ff;
+}
+
+
+/* Alinha os links principais à direita e adiciona um espaçamento à esquerda */
+.navbar-nav:first-child {
+    margin-left: auto;
+    padding-left: 120px; /* Adiciona um espaço à esquerda dos links */
+}
+
+/* Estilo para a busca corrigido */
+.search-custom {
+    width: 200px; /* Largura ajustada para melhor visualização */
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-right: 30px;
+    display: flex; /* Transforma em um contêiner flexível */
+    align-items: center; /* Alinha os itens verticalmente */
+}
+
+/* Garante que o input preencha o espaço restante */
+.search-custom .form-control-custom {
+    flex-grow: 1; /* Permite que o input se expanda */
+    border: none;
+    background-color: transparent;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.form-control-custom:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+/* Estilo do botão para remover o espaço */
+.search-custom .btn-search {
+    background-color: #212529; /* Fundo preto sólido */
+    border: none;
+    color: white; /* Ícone branco para contraste */
+    padding: 0.5rem 15px; /* Ajuste o padding para o botão */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border-radius: 0 10px 10px 0; /* Arredonda apenas os cantos direitos */
+}
+
+.search-custom .btn-search:hover {
+    background-color: #333; /* Cor mais clara no hover */
+}
+
+
+/* Responsividade para a navbar */
+@media (max-width: 991px) {
+    .nav-custom .navbar-collapse {
+        background-color: #1a2327;
+        padding: 20px;
+    }
+
+    .nav-custom .nav-link {
+        padding: 10px 0;
+    }
+
+    .nav-custom .search-custom {
+        margin-top: 15px;
+        width: 100%;
+        margin-right: 0;
+    }
+}

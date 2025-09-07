@@ -1,0 +1,162 @@
+/* Estilos Gerais */
+body {
+    background-color: #f0f2f5;
+    font-family: 'Arial', sans-serif;
+}
+
+.container.my-5 {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Animação para a entrada suave da caixa principal */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Título e Formulário de Busca */
+h1 {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.form-control {
+    border-radius: 8px 0 0 8px;
+    border: 1px solid #ddd;
+    box-shadow: none;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+/* Estilos da Tabela */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.table thead th {
+    background-color: #e9ecef;
+    border: none;
+    padding: 15px;
+    color: #495057;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.table tbody tr {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.table tbody tr:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.table tbody td {
+    border-top: 1px solid #dee2e6;
+    padding: 15px;
+    vertical-align: middle;
+}
+
+.table tbody tr:first-child td {
+    border-top: none;
+}
+
+.btn-danger,
+.btn-warning {
+    border-radius: 5px;
+    font-weight: 600;
+    padding: 8px 12px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+    color: #333;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    transform: scale(1.05);
+}
+
+/* Estilos da Paginação */
+.pagination {
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.page-link {
+    color: #007bff;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    margin: 0 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.page-link:hover {
+    background-color: #e9ecef;
+    color: #0056b3;
+}
+
+.page-item.active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: #fff;
+}
+
+.alert {
+    border-radius: 8px;
+    margin-top: 20px;
+}
+.nav-custom .navbar-brand {
+    display: flex;
+    align-items: center;
+    font-weight: bold; /* Adiciona o peso da fonte */
+    font-size: 1.1rem; /* Adiciona o tamanho da fonte */
+    transition: color 0.3s ease; /* Mantém a transição de cor */
+    color: #03b3a7;
+}

@@ -1,0 +1,28 @@
+igArr[snippet].prefix == word || twigArr[snippet].hover == word) {
+                            return createHover(twigArr[snippet], type)
+                        }
+                    }
+                }
+            }));
+        }
+
+        if (config.formatting === true) {
+            context.subscriptions.push(vscode.languages.registerDocumentFormattingEditProvider(type, {
+                provideDocumentFormattingEdits: function (document) {
+                    const start = new vscode.Position(0, 0)
+
+                    const end = new vscode.Position(document.lineCount - 1, document.lineAt(document.lineCount - 1).text.length);
+
+                    const rng = new vscode.Range(start, end)
+                    return prettyDiff(document, rng);
+                }
+            }));
+
+            context.subscriptions.push(vscode.languages.registerDocumentRangeFormattingEditProvider(type, {
+                provideDocumentRangeFormattingEdits: function (document, range) {
+                    let end = range.end
+
+                    if (end.character === 0) {
+                        end = end.translate(-1, Number.MAX_VALUE);
+                    } else {
+                        end

@@ -1,0 +1,73 @@
+.preview-container {
+    display: none; /* só mostra quando tiver imagem */
+    position: relative;
+    max-width: 120px;
+    max-height: 120px;
+    margin-top: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.preview-container.active {
+    display: flex;
+}
+
+.preview-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+}
+
+.remove-preview-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: white;
+    border-radius: 50%; /* Para que a bolinha fique perfeitamente arredondada */
+    width: 20px; /* Aumentei para ficar mais visível, pode ajustar */
+    height: 20px; /* Mesma altura e largura para ser círculo */
+    cursor: pointer;
+    font-weight: bold;
+    line-height: 20px; /* Alinha verticalmente o texto */
+    text-align: center; /* Alinha horizontalmente o texto */
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s ease;
+    user-select: none;
+    padding: 0; /* Remova qualquer padding para melhor centralização */
+    display: flex; /* Usar flexbox para centralizar totalmente */
+    justify-content: center;
+    align-items: center;
+    font-size: 14px; /* Ajuste do tamanho da fonte do "x" */
+}
+
+.remove-preview-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+/* Imagem do post responsiva */
+.post-image {
+    width: 65%;         /* ocupa 100% da largura do container */
+    height: auto;        /* mantém proporção original */
+    max-height: 200px;   /* limita altura para telas grandes */
+    object-fit: cover;   /* cobre o container mantendo o aspecto */
+    border-radius: 0.5rem;
+    display: block;
+    margin: 0 auto;      /* centraliza a imagem */
+}
+
+
+/* Ajustes para telas menores */
+@media (max-width: 768px) { /* Tablets e celulares maiores */
+    .post-image {
+        max-height: 350px;
+    }
+}
+
+@media (max-width: 480px) { /* Celulares pequenos */
+    .post-image {
+        max-height: 250px;
+    }
+}

@@ -1,0 +1,23 @@
+ns": [
+				{
+					"name": "constant.numeric.shaderlab",
+					"match": "\\b([0-9]+\\.?[0-9]*)\\b"
+				}
+			]
+		},
+		"hlsl-embedded": {
+			"patterns": [
+				{
+					"include": "source.hlsl"
+				},
+				{
+					"name": "storage.type.basic.shaderlab",
+					"match": "\\b(fixed([1-4](x[1-4])?)?)\\b"
+				},
+				{
+					"name": "support.variable.transformations.shaderlab",
+					"match": "\\b(UNITY_MATRIX_MVP|UNITY_MATRIX_MV|UNITY_MATRIX_M|UNITY_MATRIX_V|UNITY_MATRIX_P|UNITY_MATRIX_VP|UNITY_MATRIX_T_MV|UNITY_MATRIX_I_V|UNITY_MATRIX_IT_MV|_Object2World|_World2Object|unity_ObjectToWorld|unity_WorldToObject)\\b"
+				},
+				{
+					"name": "support.variable.camera.shaderlab",
+					"match": "\\b(_WorldSpaceCameraPos|_ProjectionParams|_ScreenParams|_ZBufferParams|unity_OrthoParams|unity_CameraProjection|unity_CameraInvProjection|unity
