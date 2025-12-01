@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* A cor de fundo original está aqui */
+    background-color: #f0f2f5; 
+    /* Adicionamos a posição relativa para o empilhamento */
+    position: relative;
+}
+
+/* Nova regra para o canvas de fundo */
+#background-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Mantém o canvas atrás de todo o conteúdo */
+    background-color: transparent; /* O canvas não terá cor de fundo, o body já tem */
+}
+
+/* Alterado: Adicione position e z-index */
+.login-page {
+    display: flex;
+    width: 1000px;
+    height: 600px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    flex-direction: row-reverse;
+    position: relative;
+    z-index: 1; /* Garante que a caixa de login apareça na frente do canvas */
+}
+
+/* Keyframes para a animação do gradiente de fundo */
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.register-panel {
+    flex: 0 0 40%;
+    background: linear-gradient(90deg, #162e44, #03b3a7);
+    background-size: 200% 200%;
+    animation: gradientAnimation 10s ease infinite;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.register-panel h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.register-panel p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 300px;
+}
+
+.btn-register-panel {
+    background-color: transparent;
+    color: #fff;
+    font-size: 16px;
+    padding: 12px 40px;
+    border: 2px solid #fff;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-register-panel:hover {
+    background-color: #fff;
+    color: #162e44;
+}
+
+.login-form-container {
+    flex: 0 0 60%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.login-header {
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    font-size: 38px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.login-header h4 {
+    font-size: 18px;
+    color: #03b3a7;
+    font-weight: 400;
+}
+
+/* Animação de saída (fade-out) para a página de login */
+.login-page.fade-out {
+    animation: fadeOutAnimation 0.5s ease-out forwards;
+}
+
+@keyframes fadeOutAnimation {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-100px); /* Move para a esquerda */
+    }
+}
+
+/* Animação de entrada (fade-in) para a página de registro */
+.is-register-page .login-page {
+    opacity: 0; /* Começa invisível na página de registro */
+    transform: translateX(100px); /* Começa fora da tela, à direita */
+    animation: fadeInAnimation 0.5s ease-in forwards;
+}
+
+@keyframes fadeInAnimation {
+    from {
+        opacity: 0;
+        transform: translateX(100px); /* Posição inicial fora da tela */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0); /* Posição final na tela */
+    }
+}
+
+.error-message, .success-message {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+}
+
+.error-message {
+    background-color: #ffe0e0;
+    color: #cc0000;
+    border: 1px solid #cc0000;
+}
+
+.success-message {
+    background-color: #e0ffe0;
+    color: #008000;
+    border: 1px solid #008000;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 350px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #555;
+    font-weight: 500;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 12px 15px;
+    padding-right: 45px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    color: #333;
+    transition: border-color 0.3s ease;
+}
+
+.input-with-icon input:focus {
+    border-color: #03b3a7;
+}
+
+.input-with-icon input::placeholder {
+    color: #999;
+}
+
+.input-with-icon i {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.forgot-password {
+    text-align: right;
+    margin-bottom: 25px;
+    padding-right: 15px;
+}
+
+.forgot-password a {
+    font-size: 14px;
+    color: #03b3a7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgot-password a:hover {
+    color: #028e83;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 13px 20px;
+    background: #03b3a7;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 5px 15px rgba(3, 179, 167, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #028e83;
+}
+
+/* Responsividade básica */
+@media (max-width: 768px) {
+    .login-page {
+        flex-direction: column;
+        width: 90%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .register-panel {
+        flex: auto;
+        border-radius: 20px 20px 0 0;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .login-form-container {
+        flex: auto;
+        padding: 20px;
+    }
+}

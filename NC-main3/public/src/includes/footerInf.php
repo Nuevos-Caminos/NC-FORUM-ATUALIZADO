@@ -85,7 +85,7 @@
                   <ul class="list-inline list-inline-sm footer-social-list-2">
                     <li><a class="icon fa fa-github" href="https://github.com/Nuevos-Caminos/NC"></a></li> 
                   <li><a class="icon fa fa-twitter" href="https://x.com/Nuevos_Caminos0"></a></li>
-                  <li><a class="icon fa fa-instagram" href="https://www.instagram.com/tcc_nuevoscaminos/"></a></li>
+                  <li><a class="icon fa fa-instagram" href="https://www.instagram.com/nuevoscaminos_ofc/"></a></li>
                   </ul>
                 </div>
               </div>

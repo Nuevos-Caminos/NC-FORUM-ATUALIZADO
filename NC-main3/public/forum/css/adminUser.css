@@ -1,18 +1,25 @@
+/* Paleta de Cores Moderna e Elegante (Dark/Blue Accent)
+   - Fundo Principal: #1e272e (Quase preto)
+   - Fundo Container: #2c3e50 (Azul escuro)
+   - Destaque/Primário: #00bcd4 (Ciano/Azul claro vibrante)
+   - Texto Claro: #ecf0f1 (Branco/Cinza claro)
+*/
+
 /* Estilos Gerais */
-body {
-    background-color: #f0f2f5;
-    font-family: 'Arial', sans-serif;
+.admin-body {
+    background-color: #1e272e; 
+    font-family: 'Poppins', sans-serif; /* Fonte moderna e limpa */
+    color: #ecf0f1;
+    min-height: 100vh;
 }
 
-.container.my-5 {
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    animation: fadeIn 0.8s ease-in-out;
+.admin-container {
+    background-color: #2c3e50; 
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); /* Sombra intensa para profundidade */
+    animation: fadeIn 1s ease-out;
 }
 
-/* Animação para a entrada suave da caixa principal */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -24,139 +31,197 @@ body {
     }
 }
 
-/* Título e Formulário de Busca */
-h1 {
-    color: #333;
-    font-weight: 700;
-    margin-bottom: 25px;
+.admin-title {
+    color: #00bcd4; /* Cor de destaque */
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-.input-group {
-    margin-bottom: 25px;
+/* Estilo do Card de Busca */
+.search-card {
+    background: linear-gradient(135deg, #34495e, #2c3e50); /* Gradiente sutil */
+    border: 1px solid #4a637c;
+    border-radius: 12px;
 }
 
-.form-control {
-    border-radius: 8px 0 0 8px;
-    border: 1px solid #ddd;
-    box-shadow: none;
-    transition: border-color 0.3s;
-}
-
-.form-control:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
-}
-
-.btn-primary {
-    background-color: #007bff;
-    border: none;
-    border-radius: 0 8px 8px 0;
-    transition: background-color 0.3s;
-}
-
-.btn-primary:hover {
-    background-color: #0056b3;
-}
-
-/* Estilos da Tabela */
-.table {
-    border-collapse: separate;
-    border-spacing: 0 10px;
-}
-
-.table thead th {
-    background-color: #e9ecef;
-    border: none;
-    padding: 15px;
-    color: #495057;
-    font-weight: 600;
-    text-transform: uppercase;
-}
-
-.table tbody tr {
-    background-color: #f8f9fa;
+.search-input {
+    background-color: #3f5164;
+    border: 1px solid #5a708a;
+    color: #ecf0f1;
     border-radius: 8px;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: border-color 0.3s, background-color 0.3s;
 }
 
-.table tbody tr:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+.search-input::placeholder {
+    color: #bdc3c7;
 }
 
-.table tbody td {
-    border-top: 1px solid #dee2e6;
-    padding: 15px;
-    vertical-align: middle;
+.search-input:focus {
+    background-color: #4a637c;
+    border-color: #00bcd4;
+    box-shadow: 0 0 0 0.25rem rgba(0, 188, 212, 0.25);
 }
 
-.table tbody tr:first-child td {
-    border-top: none;
-}
-
-.btn-danger,
-.btn-warning {
-    border-radius: 5px;
+.search-btn {
+    background-color: #00bcd4;
+    border: none;
     font-weight: 600;
-    padding: 8px 12px;
     transition: background-color 0.3s, transform 0.2s;
 }
 
-.btn-danger {
-    background-color: #dc3545;
-    border: none;
+.search-btn:hover {
+    background-color: #00a6bb;
+    transform: translateY(-2px);
 }
 
-.btn-danger:hover {
-    background-color: #c82333;
+/* Estilo da Tabela de Usuários */
+.results-heading {
+    color: #00bcd4;
+    font-weight: 600;
+}
+
+.users-list-card {
+    background-color: #34495e; /* Fundo do card da lista */
+    border-radius: 12px;
+}
+
+.user-table {
+    margin-bottom: 0;
+    color: #ecf0f1;
+}
+
+.table-header {
+    background-color: #4a637c; /* Cabeçalho mais escuro */
+    color: #ecf0f1;
+}
+
+.user-table th, .user-table td {
+    border-color: #3f5164;
+    padding: 15px 20px;
+    font-size: 0.95rem;
+}
+
+.user-row {
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.user-row:hover {
+    background-color: #3f5164; /* Efeito hover na linha */
+    transform: scale(1.01);
+}
+
+.user-id-cell {
+    font-weight: 700;
+    color: #00bcd4;
+}
+
+.user-name-cell {
+    font-weight: 600;
+}
+
+.user-email-cell {
+    color: #bdc3c7;
+}
+
+/* Botões de Ação */
+.delete-btn {
+    background-color: #e74c3c; /* Vermelho forte */
+    border: none;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    border-radius: 6px;
+    padding: 8px 15px;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
     transform: scale(1.05);
 }
 
-.btn-warning {
-    background-color: #ffc107;
-    border: none;
-    color: #333;
-}
-
-.btn-warning:hover {
-    background-color: #e0a800;
-    transform: scale(1.05);
-}
-
-/* Estilos da Paginação */
-.pagination {
-    justify-content: center;
-    margin-top: 25px;
-}
-
+/* Paginação */
 .page-link {
-    color: #007bff;
-    border: 1px solid #dee2e6;
-    border-radius: 5px;
-    margin: 0 5px;
-    transition: background-color 0.3s, color 0.3s;
+    color: #ecf0f1;
+    background-color: #3f5164;
+    border: 1px solid #4a637c;
+    margin: 0 4px;
+    border-radius: 6px !important;
+    transition: background-color 0.3s, border-color 0.3s;
 }
 
 .page-link:hover {
-    background-color: #e9ecef;
-    color: #0056b3;
+    background-color: #4a637c;
+    border-color: #00bcd4;
+    color: #00bcd4;
 }
 
 .page-item.active .page-link {
-    background-color: #007bff;
-    border-color: #007bff;
-    color: #fff;
+    background-color: #00bcd4;
+    border-color: #00bcd4;
+    color: #1e272e; /* Texto escuro no fundo claro */
+    font-weight: 700;
 }
 
-.alert {
-    border-radius: 8px;
-    margin-top: 20px;
+/* Mensagem de Erro */
+.no-results-alert {
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
 }
-.nav-custom .navbar-brand {
-    display: flex;
-    align-items: center;
-    font-weight: bold; /* Adiciona o peso da fonte */
-    font-size: 1.1rem; /* Adiciona o tamanho da fonte */
-    transition: color 0.3s ease; /* Mantém a transição de cor */
-    color: #03b3a7;
+
+/* ====================================================================== */
+/* RESPONSIVIDADE AVANÇADA: Tabela se transforma em Lista (Mobile First) */
+/* ====================================================================== */
+
+@media screen and (max-width: 768px) {
+    .table-responsive {
+        border: none; /* Remove a borda da tabela nativa */
+    }
+
+    /* Esconde o cabeçalho da tabela em telas pequenas */
+    .user-table thead {
+        display: none;
+    }
+
+    /* Transforma a linha da tabela (<tr>) em um bloco/card */
+    .user-table tbody tr {
+        display: block;
+        margin-bottom: 20px;
+        border: 1px solid #4a637c;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        background-color: #3f5164;
+        padding: 10px 0;
+    }
+
+    /* Transforma a célula da tabela (<td>) em um bloco/item de lista */
+    .user-table td {
+        border: none; /* Remove as bordas da célula */
+        display: block;
+        text-align: right !important; /* Alinha o valor à direita */
+        font-size: 1rem;
+        padding: 10px 20px;
+        position: relative;
+    }
+    
+    /* Adiciona o label da coluna como pseudo-elemento (título) */
+    .user-table td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 700;
+        color: #00bcd4; /* Cor de destaque para o label */
+    }
+
+    /* Ajuste específico para a célula de Ações */
+    .user-actions-cell {
+        text-align: center !important;
+        padding-top: 15px;
+        border-top: 1px solid #4a637c;
+    }
+    
+    .action-btn {
+        width: 100%;
+        max-width: 250px;
+    }
 }

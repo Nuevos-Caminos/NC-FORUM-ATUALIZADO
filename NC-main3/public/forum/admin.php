@@ -119,6 +119,7 @@ $endPage = min($totalPages, $startPage + $maxLinks - 1); // página final do blo
                 <li><a href="#posts" class="active"><i class="fas fa-newspaper"></i> Publicaciones</a></li>
                 <li><a href="#tags"><i class="fas fa-tags"></i> Etiquetas</a></li>
                 <li><a href="#stats"><i class="fas fa-chart-bar"></i> Estadísticas</a></li>
+                <li><a href="adminFeedback.php"><i class="fas fa-chart-bar"></i> Feedbacks</a></li>
             </ul>
         </nav>
     </aside>

@@ -1,0 +1,11 @@
+ot_be_referenced_in_a_module_or_namespace_body_2331": "Na vlastnost this se nedá odkazovat v modulu nebo těle oboru názvů.",
+  "this_cannot_be_referenced_in_a_static_property_initializer_2334": "Na vlastnost this se nedá odkazovat v inicializátoru statické vlastnosti.",
+  "this_cannot_be_referenced_in_current_location_2332": "Na vlastnost this se nedá odkazovat v aktuálním umístění.",
+  "this_implicitly_has_type_any_because_it_does_not_have_a_type_annotation_2683": "Možnost this má implicitně typ any, protože nemá anotaci typu.",
+  "true_for_ES2022_and_above_including_ESNext_6930": "„true“ pro ES2022 a vyšší, včetně ESNext.",
+  "true_if_composite_false_otherwise_6909": "„true“, pokud „composite“, „false“ jinak",
+  "true_when_moduleResolution_is_node16_nodenext_or_bundler_otherwise_false_6411": "Má hodnotu True, když „moduleResolution“ je „node16“, „nodenext“ nebo „bundler“; v opačném případě má hodnotu False.",
+  "tsc_Colon_The_TypeScript_Compiler_6922": "TSC: kompilátor TypeScriptu",
+  "type_Colon_6902": "typ:",
+  "unique_symbol_types_are_not_allowed_here_1335": "Typy unique symbol tady nejsou povolené.",
+  "unique_symbol_types_are_only_allowed_on

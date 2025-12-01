@@ -73,8 +73,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Gera a lista final com variações de gênero
     $restricted_words = generateGenderVariants($base_restricted_words);
 
-    // Exibir a lista (para debug, remova em produção)
-    print_r($restricted_words);
     
     // Função para verificar palavras restritas, ignorando formatações
     function containsRestrictedWords($content, $restricted_words) {
@@ -107,11 +105,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     
 
-    // --- Inserir post ---
+     // --- Inserir post ---
     $query = "INSERT INTO posts (user_id, content, tag_id) VALUES (?, ?, ?)";
     $stmt = $pdo->prepare($query);
     $stmt->execute([$userId, $content, $tagId]);
     $postId = $pdo->lastInsertId();
+
 
     // --- Upload da imagem ---
     if (!empty($_FILES['image']['name'])) {

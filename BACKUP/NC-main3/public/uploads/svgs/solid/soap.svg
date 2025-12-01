@@ -1,0 +1,21 @@
+his._worker = new worker_threads_1.Worker(path_1.join(scriptPath, 'worker/conoutSocketWorker.js'), { workerData: workerData });
+        this._worker.on('message', function (message) {
+            switch (message) {
+                case 1 /* READY */:
+                    _this._onReady.fire();
+                    return;
+                default:
+                    console.warn('Unexpected ConoutWorkerMessage', message);
+            }
+        });
+    }
+    Object.defineProperty(ConoutConnection.prototype, "onReady", {
+        get: function () { return this._onReady.event; },
+        enumerable: false,
+        configurable: true
+    });
+    ConoutConnection.prototype.dispose = function () {
+        if (this._isDisposed) {
+            return;
+        }
+      

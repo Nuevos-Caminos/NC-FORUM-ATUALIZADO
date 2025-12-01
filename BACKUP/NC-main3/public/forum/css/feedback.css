@@ -1,0 +1,93 @@
+/* Importando uma fonte do Google para um visual mais moderno (opcional) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Estilo geral da página */
+body {
+    background-color: #f4f7f9; /* Um cinza bem claro para o fundo */
+    font-family: 'Poppins', sans-serif; /* Aplica a nova fonte */
+    color: #333;
+}
+
+/* Container principal */
+.container {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* Títulos da página */
+.container h1 {
+    font-weight: 700;
+    color: #162e44; /* Um azul escuro para o título principal */
+}
+
+.container .text-muted {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Cartão do formulário ("post") */
+.post {
+    background-color: #ffffff;
+    border-radius: 12px; /* Cantos mais arredondados */
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Sombra suave */
+    border-top: 5px solid #03b3a7; /* Destaque de cor no topo */
+    margin-top: 2rem;
+}
+
+/* Estilos para os campos do formulário */
+.form-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.form-control, .form-select {
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito de foco para os campos */
+.form-control:focus, .form-select:focus {
+    border-color: #03b3a7; /* Cor de destaque ao focar */
+    box-shadow: 0 0 0 0.25rem rgba(3, 179, 167, 0.25);
+    outline: none;
+}
+
+/* Estilo do botão de envio */
+.btn-primary {
+    background-color: #162e44;
+    border-color: #162e44;
+    padding: 0.85rem 1.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #03b3a7;
+    border-color: #03b3a7;
+    transform: translateY(-3px); /* Efeito de "levantar" ao passar o mouse */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Animação para a mensagem de sucesso aparecer */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    animation: fadeIn 0.5s ease-out;
+    transition: opacity 0.5s ease-out; /* Transição para o efeito de desaparecer */
+}

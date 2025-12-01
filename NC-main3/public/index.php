@@ -445,7 +445,7 @@
             data-wow-delay=".1s">
             Fotos tomadas directamente de las regiones brasileñas
           </p>
-          <a class="button button-secondary button-pipaluk" href="https://www.instagram.com/tcc_nuevoscaminos/">Ver más</a>
+          <a class="button button-secondary button-pipaluk" href="https://www.instagram.com/nuevoscaminos_ofc/">Ver más</a>
         </div>
       </div>
     </div>

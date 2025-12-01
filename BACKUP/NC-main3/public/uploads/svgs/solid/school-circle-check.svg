@@ -1,0 +1,33 @@
+          size: chunk.length - readPos
+                        };
+                        readPos = chunk.length;
+                        callback();
+                        break;
+                    }
+                }
+            }
+            // If we made it down here and there's still data left in the chunk,
+            // we need to wait for more requests to come in. Pass our processing
+            // function out to the rest of the object so we can get triggered
+            // when there's more work to do. Otherwise, we should clear out the
+            this._processTrigger = chunk.length - readPos > 0
+                ? process
+                : undefined;
+        };
+        // Run the processing function
+        process();
+    }
+    _destroy(err, callback) {
+        this._processTrigger = undefined;
+        for (const waiter of this._waiters) {
+            waiter.reject(err || new Error('stream destroyed'));
+        }
+        this._waiters = [];
+        this._closed = true;
+    }
+    _final(callback) {
+        this._processTrigger = undefined;
+        for (const waiter of this._waiters) {
+            waiter.reject(new Error('not enough data in stream'));
+        }
+        this._waiters = []

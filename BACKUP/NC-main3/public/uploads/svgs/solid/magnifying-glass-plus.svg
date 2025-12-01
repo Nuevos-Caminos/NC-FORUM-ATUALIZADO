@@ -1,0 +1,22 @@
+    "findmeagift.co.uk",
+        "qvcuk.com",
+        "shop.avid.com",
+        "argos.co.uk",
+        "bunches.co.uk"
+    ],
+    "min_shopping_component_version_for_bnpl": "2.0.0.2098",
+    "min_shopping_component_version_for_shopify": "2.0.2430.0",
+    "min_shopping_component_version_for_non_shopify": "2.0.3322.0",
+    "valid_version": [
+        "108.0.1462.25_109.0.1491.0"
+    ],
+    "108.0.1462.25_109.0.1491.0": [
+        "sodastream.fr",
+        "secretlab.co.uk"
+    ],
+    "form_recognition_waiting_time": 500,
+    "native_autofill_disallow_sites": [
+        "landsend.com",
+        "store.wondershare.net",
+        "pizzahut.com",
+        "intheswim.com",

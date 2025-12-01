@@ -1,9 +1,16 @@
     <?php
     include('includes/post_functions.php'); // Inclui o arquivo PHP para usar suas funções
 
+        
+    // ------------------------------------
+    //  CARREGAR TAGS
+    // ------------------------------------
+    $stmt = $pdo->query("SELECT * FROM tags");
+    $tags = $stmt->fetchAll(PDO::FETCH_ASSOC);  
 
     // Número de posts por página
     $postsPerPage = 3;
+    
 
     // Calculando o total de posts
     $queryTotalPosts = "SELECT COUNT(*) FROM posts WHERE tag_id = 1";
@@ -32,21 +39,28 @@ if (isset($_SESSION['user_id'])) {
     $currentUserProfileImage = $stmt->fetchColumn(); // Retorna null se não tiver
 }
 
-   $query = "
-    SELECT p.id, p.user_id, p.created_at, p.content, u.username, up.profile_image, pi.image_path, t.name AS tag_name
+   $sql = "
+    SELECT p.id, p.user_id, p.created_at, p.content, p.tag_id,
+           u.username,
+           up.profile_image,
+           pi.image_path,
+           t.name AS tag_name
     FROM posts p
     JOIN users u ON p.user_id = u.id
-    LEFT JOIN user_profiles up ON u.id = up.user_id
+    LEFT JOIN user_profiles up ON up.user_id = u.id
     LEFT JOIN post_images pi ON pi.post_id = p.id
-    LEFT JOIN tags t ON p.tag_id = t.id
+    LEFT JOIN tags t ON t.id = p.tag_id
     WHERE p.tag_id = 1
-    LIMIT $postsPerPage OFFSET $offset
+    ORDER BY p.created_at DESC
+    LIMIT :limit OFFSET :offset
 ";
 
 
-    $stmt = $pdo->prepare($query);
-    $stmt->execute();
-    $recentPosts = $stmt->fetchAll();
+$stmt = $pdo->prepare($sql);
+$stmt->bindValue(":limit", $postsPerPage, PDO::PARAM_INT);
+$stmt->bindValue(":offset", $offset, PDO::PARAM_INT);
+$stmt->execute();
+$recentPosts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
     // Definindo os limites de exibição de páginas (mostrando no máximo 3 páginas por vez)

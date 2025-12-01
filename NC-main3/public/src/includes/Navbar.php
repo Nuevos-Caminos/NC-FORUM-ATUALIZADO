@@ -82,7 +82,7 @@
             <div class="rd-navbar-nav-wrap">
               <ul class="list-inline list-inline-md rd-navbar-corporate-list-social">
                 <li><a class="icon fa fa-twitter" href="https://x.com/Nuevos_Caminos0"></a></li>
-                <li><a class="icon fa fa-instagram" href="https://www.instagram.com/tcc_nuevoscaminos/"></a></li>
+                <li><a class="icon fa fa-instagram" href="https://www.instagram.com/nuevoscaminos_ofc/"></a></li>
               </ul>
               <!-- RD Navbar Nav: Começo da navbar-->
               <ul class="rd-navbar-nav">

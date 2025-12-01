@@ -1,0 +1,30 @@
+rn notFoundMetrics;
+}
+
+function average(vs) {
+    let sum = 0;
+    for (let i = 0; i < vs.length; i += 1) {
+        sum += vs[i];
+    }
+
+    return sum / vs.length;
+}
+
+// Convert the font object to a SFNT data structure.
+// This structure contains all the necessary tables and metadata to create a binary OTF file.
+function fontToSfntTable(font) {
+    const xMins = [];
+    const yMins = [];
+    const xMaxs = [];
+    const yMaxs = [];
+    const advanceWidths = [];
+    const leftSideBearings = [];
+    const rightSideBearings = [];
+    let firstCharIndex;
+    let lastCharIndex = 0;
+    let ulUnicodeRange1 = 0;
+    let ulUnicodeRange2 = 0;
+    let ulUnicodeRange3 = 0;
+    let ulUnicodeRange4 = 0;
+
+    for (let i = 0; i < font.glyphs.le

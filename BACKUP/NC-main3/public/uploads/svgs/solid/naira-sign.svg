@@ -1,0 +1,25 @@
+"#expression-operators"
+                },
+                {
+                    "include": "#symbol"
+                },
+                {
+                    "include": "#line-continuation"
+                }
+            ]
+        },
+        "expression-operators": {
+            "match": "(=|!=|<|>|<=|>=|!|&&|\\|\\||\\(|\\))",
+            "name": "keyword.operator.logical"
+        },
+        "number": {
+            "match": "\\b[+-]?(0x[\\da-fA-F]+|[0-9]+)\\b",
+            "name": "constant.numeric"
+        },
+        "tristate": {
+            "match": "\\b[ymn]\\b",
+            "name": "constant.character"
+        },
+        "if": {
+            "begin": "\\bif\\s+",
+            "end": "($|#

@@ -131,7 +131,7 @@
             <div class="col-md-4 footer-center">
                 <h5 class="footer-heading">Enlaces rápidos</h5>
                 <ul class="footer-links">
-                    <li><a href="../../index.php">Página de inicio</a></li>
+                    <li><a href="../index.php">Página de inicio</a></li>
                     <li><a href="../../sobre.php">Sobre nosotros</a></li>
                     <li><a href="mailto:nuevoscaminos02@gmail.com?">Contacto</a></li>
                     <li><a href="./Politica.php">Política de privacidad</a></li>
@@ -143,7 +143,7 @@
                 <h5 class="footer-heading">Síguenos</h5>
                 <div class="social-icons">
                     <a href="https://x.com/Nuevos_Caminos0" class="social-icon"><i class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/nuevoscaminos_ofc?utm_source=ig_web_button_share_sheet&igsh=aTlteHVqamtvYnJk" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.instagram.com/nuevoscaminos_ofc/" class="social-icon"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>

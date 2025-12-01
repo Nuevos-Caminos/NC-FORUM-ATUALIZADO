@@ -1,5 +1,13 @@
 <?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+
 include('includes/post_functions.php'); // Funções e queries
+
 
 // Página atual
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
@@ -788,6 +796,7 @@ document.addEventListener('submit', function(e) {
         });
     }
 });
+
         
     </script>
     <?php include 'includes/footer.php'; ?>

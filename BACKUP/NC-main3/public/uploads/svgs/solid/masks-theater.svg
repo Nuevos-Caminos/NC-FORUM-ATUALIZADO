@@ -1,0 +1,48 @@
+return values;
+}
+function _formatDate(theDate, func) {
+    if (isFunction(theDate[func])) {
+        return theDate[func]();
+    }
+    return null;
+}
+function _formatCookieValue(value, values) {
+    var cookieValue = value || STR_EMPTY;
+    objForEachKey(values, function (name, theValue) {
+        cookieValue += "; " + name + (!isNullOrUndefined(theValue) ? "=" + theValue : STR_EMPTY);
+    });
+    return cookieValue;
+}
+function _getCookieValue(name) {
+    var cookieValue = STR_EMPTY;
+    if (_doc) {
+        var theCookie = _doc[strCookie] || STR_EMPTY;
+        if (_parsedCookieValue !== theCookie) {
+            _cookieCache = _extractParts(theCookie);
+            _parsedCookieValue = theCookie;
+        }
+        cookieValue = strTrim(_cookieCache[name] || STR_EMPTY);
+    }
+    return cookieValue;
+}
+function _setCookieValue(name, cookieValue) {
+    if (_doc) {
+        _doc[strCookie] = name + "=" + cookieValue;
+    }
+}
+export function uaDisallowsSameSiteNone(userAgent) {
+    if (!isString(userAgent)) {
+        return false;
+    }
+    // Cover all iOS based browsers here. This includes:
+    // - Safari on iOS 12 for iPhone, iPod Touch, iPad
+    // - WkWebview on iOS 12 for iPhone, iPod Touch, iPad
+    // - Chrome on iOS 12 for iPhone, iPod Touch, iPad
+    // All of which are broken by SameSite=None, because they use the iOS networking stack
+    if (strContains(userAgent, "CPU iPhone OS 12") || strContains(userAgent, "iPad; CPU OS 12")) {
+        return true;
+    }
+    // Cover Mac OS X based browsers that use the Mac OS networking stack. This includes:
+    // - Safari on Mac OS X
+    // This does not include:
+    // - Internal browser on Mac OS
